@@ -1,0 +1,16 @@
+
+# Dart specific
+.dart_tool/
+.packages
+build/
+*.lock
+*.g.dart
+*.freezed.dart
+
+# IDEs
+.idea/
+.vscode/
+
+# Operating System
+.DS_Store
+Thumbs.db

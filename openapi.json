@@ -1,0 +1,46 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Bug Reproduction API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/test": {
+      "get": {
+        "summary": "Test endpoint for query parameter serialization bug",
+        "parameters": [
+          {
+            "name": "myQueryParams",
+            "in": "query",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "$ref": "#/components/schemas/MyQueryParams"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MyQueryParams": {
+        "type": "object",
+        "properties": {
+          "stringParam": {
+            "type": "string"
+          },
+          "numberParam": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    }
+  }
+}
